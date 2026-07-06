@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>वैदिक पंचगव्य | सात्विक विलासिता</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #FAFAFA;
+            --surface: #FFFFFF;
+            --primary: #0B3A23; /* गहरा प्रीमियम हरा (Deep Emerald) */
+            --accent-gold: #C5A059; /* विलासिता स्वर्ण (Premium Gold) */
+            --text: #1C2B24;
+            --text-muted: #5C6E65;
+            --border: rgba(11, 58, 35, 0.08);
+            --radius-sm: 8px;
+            --radius-md: 16px;
+            --radius-lg: 24px;
+            --shadow: 0 12px 40px rgba(11, 58, 35, 0.04);
+            --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            scroll-behavior: smooth;
+            -webkit-font-smoothing: antialiased;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+            width: 100%;
+        }
+
+        h1, h2, h3, .brand-logo {
+            font-family: 'Marcellus', serif;
+            font-weight: 400;
+            letter-spacing: 0.02em;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* प्रीमियम नेविगेशन बार */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            padding: 1.2rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand-logo {
+            font-size: 1.5rem;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .brand-logo span {
+            color: var(--accent-gold);
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--primary);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            z-index: 1001;
+        }
+
+        .nav-icon {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            cursor: pointer;
+            position: relative;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .nav-icon svg {
+            width: 20px;
+            height: 20px;
+            stroke: var(--primary);
+            fill: none;
+            stroke-width: 2;
+        }
+
+        .nav-icon:hover {
+            border-color: var(--primary);
+            background: rgba(11, 58, 35, 0.02);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -2px;
+            right: -2px;
+            background: var(--accent-gold);
+            color: var(--surface);
+            font-size: 0.75rem;
+            font-weight: 700;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .mobile-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0.5rem;
+            z-index: 1002;
+        }
+
+        .mobile-toggle span {
+            width: 24px;
+            height: 2px;
+            background: var(--primary);
+            transition: var(--transition);
+        }
+
+        .mobile-toggle.open span:nth-child(1) { transform: rotate(45deg) translateY(6px); }
+        .mobile-toggle.open span:nth-child(2) { opacity: 0; }
+        .mobile-toggle.open span:nth-child(3) { transform: rotate(-45deg) translateY(-6px); }
+
+        /* मुख्य नायक (Hero) अनुभाग */
+        .hero {
+            padding: 6rem 5% 4rem 5%;
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            align-items: center;
+            gap: 4rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .hero-badge {
+            background: rgba(197, 160, 89, 0.1);
+            color: var(--primary);
+            padding: 0.6rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(197, 160, 89, 0.2);
+            letter-spacing: 0.05em;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            line-height: 1.15;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 span {
+            color: var(--accent-gold);
+            display: block;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            line-height: 1.7;
+            margin-bottom: 2.5rem;
+            max-width: 580px;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 1.25rem;
+            align-items: center;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.1rem 2.4rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .btn-primary { background: var(--primary); color: var(--surface); border: 1px solid var(--primary); }
+        .btn-primary:hover { background: var(--surface); color: var(--primary); transform: translateY(-3px); box-shadow: 0 10px 20px rgba(11, 58, 35, 0.1); }
+        .btn-secondary { background: transparent; color: var(--primary); border: 1px solid var(--primary); }
+        .btn-secondary:hover { background: rgba(11, 58, 35, 0.03); transform: translateY(-3px); }
+
+        .hero-visual {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+        }
+
+        .hero-display-box {
+            background: var(--surface);
+            width: 100%;
+            aspect-ratio: 1/1;
+            max-width: 400px;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+
+        .hero-display-box::before {
+            content: '';
+            position: absolute;
+            width: 90%;
+            height: 90%;
+            border: 1px dashed rgba(195, 160, 89, 0.4);
+            border-radius: var(--radius-lg);
+        }
+
+        .main-emoji {
+            font-size: 8rem;
+            z-index: 1;
+        }
+
+        /* उत्पाद ग्रिड और अनुभाग */
+        .section {
+            padding: 6rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 4rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 2rem;
+            gap: 2rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.8rem;
+            color: var(--primary);
+            line-height: 1.2;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            max-width: 420px;
+            text-align: right;
+            line-height: 1.6;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.75rem;
+        }
+
+        .product-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+        }
+
+        .product-card:hover {
+            border-color: var(--accent-gold);
+            transform: translateY(-6px);
+            box-shadow: 0 20px 40px rgba(11, 58, 35, 0.06);
+        }
+
+        .product-visual {
+            background: #F4F6F5;
+            border-radius: var(--radius-sm);
+            aspect-ratio: 1/1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .product-emoji {
+            font-size: 4.5rem;
+            transition: var(--transition);
+        }
+
+        .product-card:hover .product-emoji {
+            transform: scale(1.08);
+        }
+
+        .product-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.75rem;
+        }
+
+        .product-tag {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--accent-gold);
+            letter-spacing: 0.03em;
+        }
+
+        .product-rating {
+            color: var(--accent-gold);
+            font-size: 0.85rem;
+        }
+
+        .product-title {
+            font-size: 1.3rem;
+            color: var(--primary);
+            margin-bottom: 0.6rem;
+        }
+
+        .product-desc {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 1.75rem;
+            flex-grow: 1;
+        }
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1.25rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .product-price { font-size: 1.35rem; font-weight: 700; color: var(--primary); }
+
+        .btn-add-cart {
+            background: var(--primary);
+            border: none;
+            width: 44px;
+            height: 44px;
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-add-cart svg { width: 20px; height: 20px; stroke: var(--surface); stroke-width: 2.5; fill: none; }
+        .btn-add-cart:hover { background: var(--accent-gold); }
+
+        /* निर्माण प्रक्रिया एवं विशेषताएं */
+        .timeline {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+        }
+
+        .timeline-item {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 2.5rem 1.75rem;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow);
+        }
+
+        .timeline-step {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--accent-gold);
+            display: block;
+            margin-bottom: 1rem;
+        }
+
+        .timeline-icon { font-size: 2.2rem; margin-bottom: 1.25rem; display: block; }
+        .timeline-item h3 { font-size: 1.25rem; color: var(--primary); margin-bottom: 0.75rem; }
+        .timeline-item p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.6; }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.75rem;
+        }
+
+        .feature-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 3.5rem 2rem;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow);
+        }
+
+        .feature-icon { font-size: 2.8rem; margin-bottom: 1.5rem; display: block; }
+        .feature-card h3 { font-size: 1.4rem; color: var(--primary); margin-bottom: 1rem; }
+        .feature-card p { color: var(--text-muted); font-size: 0.95rem; line-height: 1.7; }
+
+        /* आधुनिक कार्ट स्लाइडर */
+        .cart-drawer-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(11, 58, 35, 0.4);
+            backdrop-filter: blur(8px);
+            z-index: 2000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.5s ease;
+        }
+
+        .cart-drawer-overlay.open { opacity: 1; pointer-events: auto; }
+
+        .cart-drawer {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 100%;
+            max-width: 460px;
+            height: 100%;
+            background: var(--surface);
+            border-left: 1px solid var(--border);
+            z-index: 2001;
+            box-shadow: -10px 0 40px rgba(0,0,0,0.05);
+            transition: right 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cart-drawer.open { right: 0; }
+        .cart-header { padding: 2.5rem 2rem 1.5rem 2rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+        .cart-header h3 { font-size: 1.4rem; color: var(--primary); }
+        .btn-close { background: none; border: none; cursor: pointer; font-size: 2rem; color: var(--text-muted); }
+        .cart-items-container { padding: 2rem; flex-grow: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 1.75rem; }
+        
+        .empty-cart-view { text-align: center; padding: 3rem 0; color: var(--text-muted); }
+        .empty-cart-view span { font-size: 3rem; display: block; margin-bottom: 1rem; }
+
+        .cart-item { display: flex; align-items: center; gap: 1.25rem; }
+        .cart-item-emoji { background: #F4F6F5; width: 64px; height: 64px; border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; border: 1px solid var(--border); font-size: 2rem; }
+        .cart-item-details { flex-grow: 1; }
+        .cart-item-title { font-weight: 600; font-size: 1.05rem; color: var(--primary); }
+        .cart-item-price { color: var(--accent-gold); font-weight: 700; font-size: 0.95rem; margin-top: 0.2rem; }
+        .cart-item-qty { font-size: 0.85rem; color: var(--text-muted); margin-top: 0.1rem; }
+
+        .cart-footer { padding: 2rem; border-top: 1px solid var(--border); background: #F9FAFA; }
+        .cart-total-row { display: flex; justify-content: space-between; font-size: 1.2rem; font-weight: 700; margin-bottom: 1.75rem; color: var(--primary); }
+
+        /* चेकआउट डायलॉग बॉक्स (Modal) */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(11, 58, 35, 0.6);
+            backdrop-filter: blur(12px);
+            z-index: 3000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.5s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+        }
+
+        .modal-overlay.open { opacity: 1; pointer-events: auto; }
+
+        .modal-container {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            width: 100%;
+            max-width: 520px;
+            transform: scale(0.95);
+            transition: var(--transition);
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 50px rgba(11, 58, 35, 0.15);
+        }
+
+        .modal-overlay.open .modal-container { transform: scale(1); }
+        .modal-body { padding: 3rem 2.5rem; }
+        .modal-header-title { font-size: 1.8rem; color: var(--primary); margin-bottom: 1.75rem; text-align: center; }
+        
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.6rem; color: var(--primary); }
+        .form-group input, .form-group textarea { width: 100%; padding: 0.95rem 1.2rem; border-radius: var(--radius-sm); border: 1px solid var(--border); font-size: 1rem; background: #FAFAFA; color: var(--text); outline: none; transition: var(--transition); }
+        .form-group input:focus, .form-group textarea:focus { border-color: var(--primary); background: #FFFFFF; }
+
+        .order-summary-box { background: #F4F6F5; padding: 1.5rem; border-radius: var(--radius-sm); margin-bottom: 1.75rem; border: 1px solid var(--border); }
+        .summary-row { display: flex; justify-content: space-between; font-size: 1rem; margin-bottom: 0.6rem; }
+        .summary-row.total { border-top: 1px solid var(--border); padding-top: 0.75rem; font-weight: 700; font-size: 1.15rem; color: var(--primary); }
+
+        .success-view { text-align: center; display: none; }
+        .success-icon { font-size: 4.5rem; margin-bottom: 1.5rem; display: inline-block; }
+        .success-view h3 { font-size: 2rem; color: var(--primary); margin-bottom: 1rem; }
+        .success-view p { color: var(--text-muted); margin-bottom: 2rem; font-size: 1rem; }
+
+        /* टोस्ट संदेश */
+        .toast-container { position: fixed; bottom: 30px; right: 30px; left: 30px; z-index: 4000; display: flex; flex-direction: column; gap: 1rem; pointer-events: none; }
+        .toast { background: var(--primary); color: var(--surface); padding: 1.1rem 1.8rem; border-radius: var(--radius-sm); box-shadow: 0 10px 30px rgba(0,0,0,0.1); display: flex; align-items: center; gap: 0.85rem; transform: translateY(30px); opacity: 0; transition: var(--transition); font-weight: 600; font-size: 0.95rem; margin: 0 auto; max-width: 100%; }
+        .toast.show { transform: translateY(0); opacity: 1; }
+
+        /* प्रीमियम पादलेख (Footer) */
+        footer { background: #061F13; color: #E2E8E5; border-top: 1px solid rgba(255,255,255,0.05); padding: 5rem 5% 3rem 5%; }
+        .footer-content { max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: 2fr repeat(3, 1fr); gap: 3.5rem; margin-bottom: 4rem; }
+        .footer-brand p { font-size: 1rem; color: #9AB2A6; line-height: 1.7; margin-top: 1.25rem; max-width: 320px; }
+        .footer-column h4 { font-size: 1rem; letter-spacing: 0.05em; margin-bottom: 1.75rem; color: var(--accent-gold); font-weight: 600; }
+        .footer-links { list-style: none; }
+        .footer-links li { margin-bottom: 1rem; }
+        .footer-links a { color: #9AB2A6; text-decoration: none; font-size: 0.95rem; transition: var(--transition); }
+        .footer-links a:hover { color: var(--surface); }
+        .footer-bottom { max-width: 1400px; margin: 0 auto; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 2.5rem; display: flex; justify-content: space-between; align-items: center; font-size: 0.9rem; color: #9AB2A6; flex-wrap: wrap; gap: 2rem; }
+        
+        .social-icons { display: flex; gap: 1.5rem; }
+        .social-icon { color: #9AB2A6; transition: var(--transition); }
+        .social-icon:hover { color: var(--accent-gold); }
+
+        /* ==========================================================================
+           अति-उत्तरदायी मोबाइल लेआउट (Ultra Responsive Design)
+           ========================================================================== */
+        @media (max-width: 1024px) {
+            .products-grid { grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+            .timeline { grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+            .hero h1 { font-size: 3.4rem; }
+            .footer-content { grid-template-columns: 1.5fr 1fr; gap: 3rem; }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-toggle { display: flex; }
+            
+            /* मोबाइल फुलस्क्रीन ओवरले मेनू */
+            .nav-menu {
+                position: fixed;
+                top: 0;
+                left: -100%;
+                width: 100%;
+                height: 100vh;
+                background: var(--surface);
+                flex-direction: column;
+                justify-content: center;
+                gap: 2.5rem;
+                transition: left 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+                z-index: 1001;
+                padding: 2rem;
+            }
+            
+            .nav-menu.open { left: 0; }
+            .nav-link { font-size: 1.4rem; color: var(--primary); font-family: 'Marcellus', serif; }
+
+            .hero { grid-template-columns: 1fr; text-align: center; gap: 3.5rem; padding-top: 3rem; }
+            .hero p { margin: 0 auto 2.5rem auto; font-size: 1.05rem; }
+            .hero-btns { justify-content: center; }
+            .hero-display-box { max-width: 340px; margin: 0 auto; }
+            .main-emoji { font-size: 7rem; }
+
+            .section-header { flex-direction: column; align-items: center; text-align: center; gap: 1rem; margin-bottom: 3rem; }
+            .section-header h2 { font-size: 2.4rem; }
+            .section-header p { text-align: center; font-size: 1rem; }
+
+            .features-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+            .feature-card { padding: 3rem 1.75rem; }
+        }
+
+        @media (max-width: 500px) {
+            .navbar { padding: 1rem 5%; }
+            .hero h1 { font-size: 2.4rem; }
+            
+            .products-grid { grid-template-columns: 1fr; }
+            .timeline { grid-template-columns: 1fr; }
+            
+            .hero-btns { flex-direction: column; width: 100%; }
+            .hero-btns .btn { width: 100%; }
+
+            .footer-content { grid-template-columns: 1fr; gap: 2.5rem; }
+            .footer-bottom { flex-direction: column; text-align: center; gap: 1.25rem; }
+            
+            .modal-body { padding: 2.5rem 1.5rem; }
+            .modal-header-title { font-size: 1.6rem; }
+            
+            .toast-container { right: 20px; left: 20px; bottom: 20px; }
+            .toast { font-size: 0.85rem; padding: 1rem 1.4rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- प्रीमियम शीर्ष पट्टी (Navbar) -->
+    <nav class="navbar">
+        <button class="mobile-toggle" id="mobile-menu-btn" aria-label="मेनू खोलें">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <a href="#" class="brand-logo">वैदिक <span>पंचगव्य</span></a>
+        <ul class="nav-menu" id="mobile-nav">
+            <li><a href="#" class="nav-link active" onclick="closeMobileMenu()">मुख्य पृष्ठ</a></li>
+            <li><a href="#about" class="nav-link" onclick="closeMobileMenu()">हमारे बारे में</a></li>
+            <li><a href="#products" class="nav-link" onclick="closeMobileMenu()">दिव्य उत्पाद</a></li>
+            <li><a href="#contact" class="nav-link" onclick="closeMobileMenu()">सम्पर्क करें</a></li>
+        </ul>
+        <div class="nav-actions">
+            <button class="nav-icon" id="cart-trigger" aria-label="थैला देखें">
+                <svg viewBox="0 0 24 24"><path d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+                <div class="cart-count" id="cart-counter">0</div>
+            </button>
+        </div>
+    </nav>
+
+    <!-- मुख्य नायक अनुभाग (Hero) -->
+    <header class="hero">
+        <div class="hero-content">
+            <span class="hero-badge">100% शुद्ध एवं सात्विक प्रमाणीकरण</span>
+            <h1>प्रकृति का अनुपम वरदान <span>शुद्ध वैदिक जीवन पद्धति।</span></h1>
+            <p>हम प्राचीन भारतीय परंपरा और पूर्ण शुद्धता के सामंजस्य से विशुद्ध पंचगव्य औषधियाँ और उत्पाद तैयार करते हैं, जो आपके आधुनिक जीवन में उत्तम स्वास्थ्य और समृद्धि का संचार करते हैं।</p>
+            <div class="hero-btns">
+                <a href="#products" class="btn btn-primary">संग्रह देखें</a>
+                <a href="#process" class="btn btn-secondary">निर्माण प्रक्रिया</a>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="hero-display-box">
+                <div class="main-emoji">🥛</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- दिव्य उत्पाद अनुभाग (Products) -->
+    <section class="section" id="products">
+        <div class="section-header reveal">
+            <h2>दिव्य अमृत संग्रह</h2>
+            <p>प्राचीन संहिताओं के नियमों के अनुसार अत्यंत निष्ठा और शुचिता से निर्मित उत्पाद।</p>
+        </div>
+        <div class="products-grid">
+            <!-- उत्पाद १ -->
+            <div class="product-card reveal">
+                <div class="product-visual">
+                    <span class="product-emoji">🥛</span>
+                </div>
+                <div class="product-meta">
+                    <span class="product-tag">वैदिक बिलोना पद्धति</span>
+                    <span class="product-rating">★ 4.9</span>
+                </div>
+                <h3 class="product-title">A2 बिलोना घृत</h3>
+                <p class="product-desc">भारतीय मूल नस्ल की गिर गायों के दूध से पारम्परिक मथनी द्वारा निर्मित सर्वोत्तम घी।</p>
+                <div class="product-footer">
+                    <span class="product-price">₹1,450</span>
+                    <button class="btn-add-cart" onclick="addToCart('A2 बिलोना घृत', 1450, '🥛')" aria-label="थैले में डालें">
+                        <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+                    </button>
+                </div>
+            </div>
+            <!-- उत्पाद २ -->
+            <div class="product-card reveal">
+                <div class="product-visual">
+                    <span class="product-emoji">🍯</span>
+                </div>
+                <div class="product-meta">
+                    <span class="product-tag">प्राकृतिक वन संचय</span>
+                    <span class="product-rating">★ 4.8</span>
+                </div>
+                <h3 class="product-title">प्राकृतिक मधु (शहद)</h3>
+                <p class="product-desc">बिना किसी मिलावट के घने जंगलों से संचित प्राकृतिक, रोगाणुरहित एवं पौष्टिक शहद।</p>
+                <div class="product-footer">
+                    <span class="product-price">₹650</span>
+                    <button class="btn-add-cart" onclick="addToCart('प्राकृतिक मधु', 650, '🍯')" aria-label="थैले में डालें">
+                        <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+                    </button>
+                </div>
+            </div>
+            <!-- उत्पाद ३ -->
+            <div class="product-card reveal">
+                <div class="product-visual">
+                    <span class="product-emoji">🌿</span>
+                </div>
+                <div class="product-meta">
+                    <span class="product-tag">दिव्य अर्क आसवन</span>
+                    <span class="product-rating">★ 4.7</span>
+                </div>
+                <h3 class="product-title">गव्य गोमूत्र अर्क</h3>
+                <p class="product-desc">पारम्परिक जड़ी-बूटियों के मिश्रण से तैयार आंतरिक शुद्धि और उत्तम रोग प्रतिरोधक अर्क।</p>
+                <div class="product-footer">
+                    <span class="product-price">₹380</span>
+                    <button class="btn-add-cart" onclick="addToCart('गव्य गोमूत्र अर्क', 380, '🌿')" aria-label="थैले में डालें">
+                        <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+                    </button>
+                </div>
+            </div>
+            <!-- उत्पाद ४ -->
+            <div class="product-card reveal">
+                <div class="product-visual">
+                    <span class="product-emoji">🪔</span>
+                </div>
+                <div class="product-meta">
+                    <span class="product-tag">वातावरण शुद्धि</span>
+                    <span class="product-rating">★ 4.9</span>
+                </div>
+                <h3 class="product-title">हवन धूप बत्ती</h3>
+                <p class="product-desc">शुद्ध गोमय (गोबर) और औषधीय वनस्पति युक्त, जो घर के वातावरण को सकारात्मक बनाती है।</p>
+                <div class="product-footer">
+                    <span class="product-price">₹240</span>
+                    <button class="btn-add-cart" onclick="addToCart('हवन धूप बत्ती', 240, '🪔')" aria-label="थैले में डालें">
+                        <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- शुद्धता यात्रा अनुभाग (Process) -->
+    <section class="section" id="process">
+        <div class="section-header reveal">
+            <h2>परम पवित्र निर्माण यात्रा</h2>
+            <p>गौशाला की शुचिता से लेकर आपके निवास स्थान तक प्रत्येक चरण में पूर्ण पारदर्शिता।</p>
+        </div>
+        <div class="timeline">
+            <div class="timeline-item reveal">
+                <span class="timeline-step">प्रथम चरण // अहिंसक दोहन</span>
+                <span class="timeline-icon">🐄</span>
+                <h3>सात्विक संकलन</h3>
+                <p>गौवंश को स्नेहपूर्वक उत्तम आहार देकर केवल अवशिष्ट गव्य तत्वों का ही संचय किया जाता है।</p>
+            </div>
+            <div class="timeline-item reveal">
+                <span class="timeline-step">द्वितीय चरण // पारम्परिक विधि</span>
+                <span class="timeline-icon">🏺</span>
+                <h3>वैदिक मन्थन</h3>
+                <p>मिट्टी के पात्रों और काष्ठ (लकड़ी) के उपकरणों द्वारा मन्द गति से औषधियों का परिपक्वता संस्कार।</p>
+            </div>
+            <div class="timeline-item reveal">
+                <span class="timeline-step">तृतीय चरण // कांच सुरक्षा</span>
+                <span class="timeline-icon">📦</span>
+                <h3>सुरक्षित पैकेजिंग</h3>
+                <p>उत्पादों की ऊर्जा अक्षुण्ण रखने के लिए प्लास्टिक रहित, पर्यावरण-अनुकूल कांच के पात्रों में सुरक्षित सील।</p>
+            </div>
+            <div class="timeline-item reveal">
+                <span class="timeline-step">चतुर्थ चरण // शीघ्र प्रेषण</span>
+                <span class="timeline-icon">🏠</span>
+                <h3>द्वार प्रदाय (Delivery)</h3>
+                <p>अत्यंत सावधानी और पवित्रता के साथ सीधे आपके घर तक त्वरित गति से सुरक्षित वितरण।</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- हमारे मुख्य स्तम्भ (About) -->
+    <section class="section" id="about">
+        <div class="section-header reveal">
+            <h2>सत्यनिष्ठता के मुख्य स्तम्भ</h2>
+            <p>गुणवत्ता और विलासिता का ऐसा संगम, जो हमारी प्राचीन धरोहर के प्रति पूर्णतः समर्पित है।</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card reveal">
+                <div class="feature-icon">🌱</div>
+                <h3>सर्वथा रसायन मुक्त</h3>
+                <p>हमारे किसी भी उत्पाद में कृत्रिम रंग, सुगंध या परिरक्षकों (Preservatives) का लेशमात्र भी प्रयोग नहीं होता।</p>
+            </div>
+            <div class="feature-card reveal">
+                <div class="feature-icon">📜</div>
+                <h3>शास्त्रोक्त प्रामाणिकता</h3>
+                <p>प्रत्येक निर्माण आयुर्वेद के प्राचीन ग्रंथों एवं संहिताओं में वर्णित मूल अनुपातों के पूर्ण अनुपालन में किया जाता है।</p>
+            </div>
+            <div class="feature-card reveal">
+                <div class="feature-icon">🤝</div>
+                <h3>गौ-सेवा समर्पण</h3>
+                <p>राजस्व का एक निश्चित मुख्य भाग स्थानीय गौशालाओं के आत्मनिर्भर संचालन और वृद्ध गौवंश के पोषण हेतु अर्पित होता है।</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- गतिशील कार्ट ड्रावर (Cart Side Drawer) -->
+    <div class="cart-drawer-overlay" id="cart-overlay"></div>
+    <div class="cart-drawer" id="cart-drawer">
+        <div class="cart-header">
+            <h3>आपका चयन (थैला)</h3>
+            <button class="btn-close" id="cart-close">&times;</button>
+        </div>
+        <div class="cart-items-container" id="cart-items">
+            <div class="empty-cart-view">
+                <span>🛒</span>
+                <p>वर्तमान सत्र में कोई उत्पाद चयनित नहीं है।</p>
+            </div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total-row">
+                <span>कुल मूल्य:</span>
+                <span id="cart-subtotal">₹0</span>
+            </div>
+            <button class="btn btn-primary" style="width: 100%;" onclick="openCheckout()">सुरक्षित आदेश प्रक्रिया आरम्भ करें</button>
+        </div>
+    </div>
+
+    <!-- चेकआउट संवाद ढांचा (Checkout Modal) -->
+    <div class="modal-overlay" id="checkout-modal">
+        <div class="modal-container">
+            <div class="modal-body" id="checkout-form-view">
+                <h3 class="modal-header-title">सुरक्षित प्रेषण विवरण</h3>
+                <div class="order-summary-box">
+                    <div class="summary-row">
+                        <span>उत्पाद मूल्य</span>
+                        <span id="modal-subtotal">₹0</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>प्रीमियम सुरक्षित शुल्क</span>
+                        <span style="color: var(--primary); font-weight: 700;">निःशुल्क</span>
+                    </div>
+                    <div class="summary-row total">
+                        <span>कुल देय राशि</span>
+                        <span id="modal-total">₹0</span>
+                    </div>
+                </div>
+                <form id="billing-form" onsubmit="submitOrder(event)">
+                    <div class="form-group">
+                        <label for="cust-name">क्रेता का पूरा नाम</label>
+                        <input type="text" id="cust-name" required placeholder="आदित्य शर्मा">
+                    </div>
+                    <div class="form-group">
+                        <label for="cust-phone">दूरभाष संख्या (Mobile)</label>
+                        <input type="tel" id="cust-phone" required placeholder="+91 XXXXX XXXXX">
+                    </div>
+                    <div class="form-group">
+                        <label for="cust-addr">स्थायी निवास पता (स्थान कोड)</label>
+                        <textarea id="cust-addr" rows="3" required placeholder="भवन संख्या, मुख्य मार्ग, नगर/शहर, राज्य"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">आदेश अधिकृत करें</button>
+                    <button type="button" class="btn btn-secondary" style="width: 100%; margin-top: 0.5rem; border:none;" onclick="closeCheckout()">प्रक्रिया रद्द करें</button>
+                </form>
+            </div>
+            
+            <div class="modal-body success-view" id="checkout-success-view">
+                <span class="success-icon">✨</span>
+                <h3>सफलतापूर्वक आदेश प्राप्त हुआ</h3>
+                <p>आपकी सात्विक प्रदर्शन खरीद इंटरफ़ेस मॉड्यूल पर सफलतापूर्वक पंजीकृत कर ली गई है।</p>
+                <div class="success-details">
+                    <div class="success-line">
+                        <strong>आदेश संख्या:</strong>
+                        <span style="color: var(--accent-gold); font-weight: 700;">VP-2026-089</span>
+                    </div>
+                    <div class="success-line">
+                        <strong>अनुमानित समय:</strong>
+                        <span>२ से ३ कार्य दिवस (प्राथमिकता मार्ग)</span>
+                    </div>
+                    <div class="success-line">
+                        <strong>प्रणाली स्थिति:</strong>
+                        <span>सफलतापूर्वक रेंडर (Frontend Only)</span>
+                    </div>
+                </div>
+                <button class="btn btn-primary" style="width: 100%;" onclick="resetAll()">मुख्य पोर्टल पर लौटें</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast-container" id="toast-box"></div>
+
+    <!-- पादलेख (Footer) -->
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-brand">
+                 <a href="#" class="brand-logo" style="font-size: 1.6rem; color: #FFFFFF;">वैदिक <span>पंचगव्य</span></a>
+                <p>परम्परागत शुद्धता और आधुनिकतम उच्च-स्तरीय वेब स्थापत्य कला का एक अनुपम उदाहरण।</p>
+            </div>
+            <div class="footer-column">
+                <h4>दिव्य गव्य संपदा</h4>
+                <ul class="footer-links">
+                    <li><a href="#">A2 बिलोना घृत संचयन</a></li>
+                    <li><a href="#">आसवन गोमूत्र अर्क</a></li>
+                    <li><a href="#">हवन धूप अवयव</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>प्रणाली</h4>
+                <ul class="footer-links">
+                    <li><a href="#">शुद्धता मानक ऑडिट</a></li>
+                    <li><a href="#">पारम्परिक फ्रेमवर्क</a></li>
+                    <li><a href="#">सद्भाव प्रस्तुति</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>मुख्य संपर्क केन्द्र</h4>
+                <ul class="footer-links">
+                    <li><a href="#" style="pointer-events: none;">सेवा@vedicpanchagavya.io</a></li>
+                    <li><a href="#" style="pointer-events: none;">सिरसा कोर नेटवर्क, भारत</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 वैदिक पंचगव्य पारिस्थितिकी तंत्र। उत्कृष्ट वेब डिजाइन प्रदर्शन प्रस्तुति हेतु निर्मित।</p>
+            <div class="social-icons">
+                <a href="#" class="social-icon" aria-label="Instagram">
+                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204 013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.051.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- रिस्पॉन्सिव लॉजिक और कार्यक्षमता स्क्रिप्ट -->
+    <script>
+        let cart = [];
+        const cartTrigger = document.getElementById('cart-trigger');
+        const cartClose = document.getElementById('cart-close');
+        const cartOverlay = document.getElementById('cart-overlay');
+        const cartDrawer = document.getElementById('cart-drawer');
+        const checkoutModal = document.getElementById('checkout-modal');
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileNav = document.getElementById('mobile-nav');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenuBtn.classList.toggle('open');
+            mobileNav.classList.toggle('open');
+        });
+
+        const closeMobileMenu = () => {
+            mobileMenuBtn.classList.remove('open');
+            mobileNav.classList.remove('open');
+        };
+
+        // स्क्रॉल इंटरसेक्शन इफ़ेक्ट
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealOnScroll = () => {
+            revealElements.forEach(el => {
+                const elementTop = el.getBoundingClientRect().top;
+                if (elementTop < window.innerHeight - 50) {
+                    el.classList.add('active');
+                }
+            });
+        };
+        window.addEventListener('scroll', revealOnScroll);
+        window.addEventListener('load', revealOnScroll);
+
+        const toggleCart = (open) => {
+            if(open) {
+                cartDrawer.classList.add('open');
+                cartOverlay.classList.add('open');
+            } else {
+                cartDrawer.classList.remove('open');
+                cartOverlay.classList.remove('open');
+            }
+        };
+        cartTrigger.addEventListener('click', () => toggleCart(true));
+        cartClose.addEventListener('click', () => toggleCart(false));
+        cartOverlay.addEventListener('click', () => toggleCart(false));
+
+        const showToast = (message) => {
+            const container = document.getElementById('toast-box');
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.innerHTML = `<span>✨</span> ${message}`;
+            container.appendChild(toast);
+            setTimeout(() => toast.classList.add('show'), 50);
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => toast.remove(), 500);
+            }, 2500);
+        };
+
+        const updateCartUI = () => {
+            const counter = document.getElementById('cart-counter');
+            const container = document.getElementById('cart-items');
+            const subtotalText = document.getElementById('cart-subtotal');
+            
+            const totalCount = cart.reduce((sum, item) => sum + item.qty, 0);
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            
+            counter.innerText = totalCount;
+            subtotalText.innerText = `₹${totalPrice.toLocaleString('en-IN')}`;
+
+            if(cart.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-cart-view">
+                        <span>🛒</span>
+                        <p>वर्तमान सत्र में कोई उत्पाद चयनित नहीं है।</p>
+                    </div>`;
+                return;
+            }
+
+            container.innerHTML = '';
+            cart.forEach(item => {
+                const row = document.createElement('div');
+                row.className = 'cart-item';
+                row.innerHTML = `
+                    <div class="cart-item-emoji">${item.emoji}</div>
+                    <div class="cart-item-details">
+                        <div class="cart-item-title">${item.name}</div>
+                        <div class="cart-item-price">₹${item.price.toLocaleString('en-IN')}</div>
+                        <div class="cart-item-qty">मात्रा: ${item.qty}</div>
+                    </div>
+                `;
+                container.appendChild(row);
+            });
+        };
+
+        const addToCart = (name, price, emoji) => {
+            const existingItem = cart.find(item => item.name === name);
+            if(existingItem) {
+                existingItem.qty += 1;
+            } else {
+                cart.push({ name, price, emoji, qty: 1 });
+            }
+            updateCartUI();
+            showToast(`${name} थैले में जोड़ा गया।`);
+            setTimeout(() => toggleCart(true), 300);
+        };
+
+        const openCheckout = () => {
+            if(cart.length === 0) {
+                showToast("चेकआउट के लिए थैला रिक्त है।");
+                return;
+            }
+            toggleCart(false);
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            document.getElementById('modal-subtotal').innerText = `₹${totalPrice.toLocaleString('en-IN')}`;
+            document.getElementById('modal-total').innerText = `₹${totalPrice.toLocaleString('en-IN')}`;
+            document.getElementById('checkout-form-view').style.display = 'block';
+            document.getElementById('checkout-success-view').style.display = 'none';
+            checkoutModal.classList.add('open');
+        };
+
+        const closeCheckout = () => { checkoutModal.classList.remove('open'); };
+        const submitOrder = (e) => { e.preventDefault(); document.getElementById('checkout-form-view').style.display = 'none'; document.getElementById('checkout-success-view').style.display = 'block'; };
+
+        const resetAll = () => {
+            cart = [];
+            updateCartUI();
+            document.getElementById('billing-form').reset();
+            closeCheckout();
+            showToast("सत्र सफलतापूर्वक रीसेट हुआ।");
+        };
+    </script>
+</body>
+</html>
